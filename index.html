@@ -1,0 +1,1326 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Multilingual GenAI Financial Assistant for the Underbanked</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'sage': {
+                            50: '#f6f8f7',
+                            100: '#e3e8e4',
+                            200: '#c7d2ca',
+                            300: '#a3b6a7',
+                            400: '#7a9580',
+                            500: '#5d7a62',
+                            600: '#48614c',
+                            700: '#3b4f3e',
+                            800: '#314034',
+                            900: '#2a352c'
+                        },
+                        'warm': {
+                            50: '#fefdf9',
+                            100: '#fdf8ed',
+                            200: '#f9edc0',
+                            300: '#f4dc8a',
+                            400: '#edc654',
+                            500: '#e6b132',
+                            600: '#d49827',
+                            700: '#b07821',
+                            800: '#8f5f22',
+                            900: '#744e21'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .toc-fixed {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            width: 280px;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-content {
+            margin-left: 320px;
+            max-width: calc(100vw - 360px);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .hero-title {
+            grid-column: 1 / -1;
+            grid-row: 1;
+        }
+        
+        .hero-image {
+            grid-column: 2;
+            grid-row: 2;
+        }
+        
+        .hero-stats {
+            grid-column: 1;
+            grid-row: 2;
+        }
+        
+        @media (max-width: 1280px) {
+            .toc-fixed {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+            .hero-title {
+                grid-column: 1;
+                grid-row: 1;
+            }
+            .hero-image {
+                grid-column: 1;
+                grid-row: 3;
+            }
+            .hero-stats {
+                grid-column: 1;
+                grid-row: 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-grid {
+                gap: 1rem;
+            }
+            .hero-title h1 {
+                font-size: 2.5rem !important;
+                line-height: 1.2 !important;
+            }
+            .hero-title h1 span {
+                font-size: 1.8rem !important;
+            }
+            .hero-title p {
+                font-size: 1.1rem !important;
+                max-width: 90vw !important;
+            }
+            .hero-stats img {
+                max-width: 90vw !important;
+                height: auto !important;
+            }
+            .hero-image img {
+                max-width: 90vw !important;
+                height: auto !important;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+        
+        .citation {
+            display: inline-block;
+            background: linear-gradient(135deg, #f6f8f7, #e3e8e4);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #5d7a62;
+            text-decoration: none;
+            margin: 0 0.125rem;
+            transition: all 0.2s ease;
+        }
+        
+        .citation:hover {
+            background: linear-gradient(135deg, #5d7a62, #48614c);
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .insight-highlight {
+            background: linear-gradient(135deg, #fefdf9, #fdf8ed);
+            border-left: 4px solid #e6b132;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        
+        .data-insight {
+            background: linear-gradient(135deg, #f6f8f7, #e3e8e4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid #c7d2ca;
+        }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body class="bg-gray-50 font-sans text-gray-900 leading-relaxed">
+
+    <!-- Fixed Table of Contents -->
+    <nav class="toc-fixed">
+      <h3 class="font-serif text-lg font-bold text-sage-800 mb-4">Contents</h3>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a href="#hero" class="text-sage-600 hover:text-sage-800 transition-colors">Introduction</a>
+        </li>
+        <li>
+          <a href="#problem" class="text-sage-600 hover:text-sage-800 transition-colors">Problem Statement</a>
+        </li>
+        <li>
+          <a href="#motivation" class="text-sage-600 hover:text-sage-800 transition-colors">Motivation</a>
+        </li>
+        <li>
+          <a href="#application" class="text-sage-600 hover:text-sage-800 transition-colors">Application</a>
+        </li>
+        <li>
+          <a href="#method" class="text-sage-600 hover:text-sage-800 transition-colors">Proposed Method</a>
+        </li>
+        <li>
+          <a href="#datasets" class="text-sage-600 hover:text-sage-800 transition-colors">Datasets &amp; Sources</a>
+        </li>
+        <li>
+          <a href="#experiments" class="text-sage-600 hover:text-sage-800 transition-colors">Experiments</a>
+        </li>
+        <li>
+          <a href="#novelty" class="text-sage-600 hover:text-sage-800 transition-colors">Novelty &amp; Scale</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- Hero Section -->
+      <section id="hero" class="px-4 md:px-8 py-12">
+        <div class="hero-grid max-w-7xl mx-auto">
+
+          <!-- Hero Title -->
+          <div class="hero-title mb-12">
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-sage-900 leading-tight mb-6">
+              Multilingual GenAI Financial Assistant
+              <span class="italic text-sage-700 block text-3xl md:text-5xl mt-2">
+                for the Underbanked
+              </span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl leading-relaxed">
+              A voice-first, low-bandwidth GenAI solution providing personalized financial guidance,
+              fraud protection, and micro-investment education to 1.3 billion unbanked adults worldwide.
+            </p>
+          </div>
+
+          <!-- Hero Stats -->
+          <div class="hero-stats space-y-4">
+            <div class="data-insight">
+              <div class="flex items-center mb-2">
+                <i class="fas fa-globe text-sage-600 mr-3"></i>
+                <h3 class="font-semibold text-sage-800">Global Scale</h3>
+              </div>
+              <div class="text-3xl font-bold text-sage-900">1.3B</div>
+              <div class="text-sm text-gray-600">Unbanked adults globally</div>
+            </div>
+
+            <div class="data-insight">
+              <div class="flex items-center mb-2">
+                <i class="fas fa-mobile-alt text-warm-600 mr-3"></i>
+                <h3 class="font-semibold text-sage-800">Connected Opportunity</h3>
+              </div>
+              <div class="text-3xl font-bold text-sage-900">900M</div>
+              <div class="text-sm text-gray-600">Unbanked with mobile phones</div>
+            </div>
+
+            <div class="data-insight">
+              <div class="flex items-center mb-2">
+                <i class="fas fa-language text-sage-600 mr-3"></i>
+                <h3 class="font-semibold text-sage-800">Multilingual Reach</h3>
+              </div>
+              <div class="text-3xl font-bold text-sage-900">100+</div>
+              <div class="text-sm text-gray-600">Languages &amp; dialects targeted</div>
+            </div>
+          </div>
+
+          <!-- Hero Image -->
+          <div class="hero-image">
+            <img src="https://kimi-web-img.moonshot.cn/img/placeholder-0620/图片10.png" alt="A person in rural setting using smartphone with voice assistant for financial services" class="w-full h-64 md:h-80 object-cover rounded-2xl shadow-lg" size="medium" aspect="wide" style="photo" query="rural person using smartphone for voice banking" referrerpolicy="no-referrer" data-modified="1"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Statement -->
+      <section id="problem" class="px-4 md:px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Problem Statement</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              The global financial system systematically excludes approximately <strong class="text-sage-900">1.3 billion adults</strong>
+              who lack access to formal financial services despite living in an era of unprecedented technological capability
+              <a href="#ref-6" class="citation">[6]</a>.
+              This exclusion represents a complex intersection of economic barriers, structural obstacles, capability limitations,
+              and digital design failures that perpetuate poverty and vulnerability across generations.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 my-12">
+              <div class="insight-highlight">
+                <h3 class="font-serif text-xl font-bold text-sage-800 mb-4">The &#34;Unbanked but Connected&#34; Paradox</h3>
+                <p class="text-gray-700">
+                  <strong>900 million unbanked adults own mobile phones</strong>, with <strong>530 million possessing smartphones</strong>
+                  capable of running sophisticated applications <a href="#ref-2" class="citation">[2]</a>
+                  <a href="#ref-6" class="citation">[6]</a>.
+                  Yet no existing solution effectively converts this technological readiness into financial empowerment.
+                </p>
+              </div>
+
+              <div class="insight-highlight">
+                <h3 class="font-serif text-xl font-bold text-sage-800 mb-4">Geographic Concentration</h3>
+                <p class="text-gray-700">
+                  <strong>650 million unbanked adults</strong>—fully half of the global total—are concentrated in just
+                  eight countries: Bangladesh, China, Egypt, India, Indonesia, Mexico, Nigeria, and Pakistan
+                  <a href="#ref-2" class="citation">[2]</a>
+                  <a href="#ref-6" class="citation">[6]</a>.
+                </p>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Four Dimensions of Financial Exclusion</h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-3 flex items-center">
+                  <i class="fas fa-exclamation-triangle text-warm-600 mr-2"></i>
+                  Systemic Financial Exclusion
+                </h4>
+                <p class="text-gray-700 text-sm">
+                  Lack of access to savings, credit, insurance, and investment despite technological readiness.
+                  Traps populations in cash-based informality and vulnerability to economic shocks.
+                </p>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-3 flex items-center">
+                  <i class="fas fa-question-circle text-warm-600 mr-2"></i>
+                  The Guidance Gap
+                </h4>
+                <p class="text-gray-700 text-sm">
+                  Absence of personalized, trustworthy financial advice for low-income, low-literacy populations.
+                  <strong>62% of unbanked have primary education or less</strong>
+                  <a href="#ref-2" class="citation">[2]</a>.
+                </p>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-3 flex items-center">
+                  <i class="fas fa-shield-alt text-warm-600 mr-2"></i>
+                  The Vulnerability Trap
+                </h4>
+                <p class="text-gray-700 text-sm">
+                  High exposure to financial fraud without protective mechanisms. AI-enabled scams increasingly
+                  target inexperienced users <a href="#ref-306" class="citation">[306]</a>
+                  <a href="#ref-309" class="citation">[309]</a>.
+                </p>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-3 flex items-center">
+                  <i class="fas fa-chart-line text-warm-600 mr-2"></i>
+                  The Growth Ceiling
+                </h4>
+                <p class="text-gray-700 text-sm">
+                  Inability to access micro-investment and wealth-building opportunities.
+                  Credit-invisible populations face exclusionary minimum investment thresholds.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motivation -->
+      <section id="motivation" class="px-4 md:px-8 py-16 bg-sage-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Motivation</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              The convergence of demonstrated development impact with technological readiness creates an
+              unprecedented opportunity for accelerated, scalable intervention. Traditional approaches have
+              proven too slow, expensive, and limited in reach—AI-enabled automation can deliver personalized
+              guidance at marginal cost approaching zero.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Urgency and Impact Potential</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+              <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-chart-line text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Poverty Alleviation</h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-3">
+                  Bangladesh microfinance pulled <strong>~10 million people from poverty</strong>
+                  <a href="#ref-188" class="citation">[188]</a>.
+                  Financial inclusion demonstrably reduces extreme poverty
+                  <a href="#ref-61" class="citation">[61]</a>
+                  <a href="#ref-62" class="citation">[62]</a>.
+                </p>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-venus text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Gender Equity</h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-3">
+                  Women&#39;s financial inclusion generates multiplier effects on child health, education,
+                  and family welfare. <strong>Women are 28% less likely to have accounts below $2/day</strong>
+                  <a href="#ref-49" class="citation">[49]</a>.
+                </p>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-shield-alt text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Resilience Building</h4>
+                </div>
+                <p class="text-gray-700 text-sm mb-3">
+                  VSLA members report it&#39;s &#34;very rare to see a child who doesn&#39;t go to school if their parent
+                  is in a VSLA&#34; <a href="#ref-190" class="citation">[190]</a>.
+                  Social funds provide health insurance and emergency resilience.
+                </p>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Technological Inflection Point</h3>
+
+            <div class="data-insight">
+              <h4 class="font-bold text-sage-800 mb-4">GenAI Capability Maturation</h4>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-2">Conversational Quality</h5>
+                  <p class="text-sm text-gray-700">
+                    Human-like conversational quality at deployable cost, agentic AI for multi-step tasks,
+                    multimodal text/audio/video capabilities <a href="#ref-207" class="citation">[207]</a>.
+                  </p>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-2">Hardware Readiness</h5>
+                  <p class="text-sm text-gray-700">
+                    <strong>530 million smartphones among unbanked</strong>
+                    <a href="#ref-6" class="citation">[6]</a>,
+                    with <strong>81% projected SSA penetration by 2030</strong>
+                    <a href="#ref-10" class="citation">[10]</a>.
+                  </p>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-2">Model Efficiency</h5>
+                  <p class="text-sm text-gray-700">
+                    Small models achieve <strong>90% of giant model performance</strong>
+                    <a href="#ref-207" class="citation">[207]</a>
+                    through quantization, pruning, and distillation
+                    <a href="#ref-338" class="citation">[338]</a>.
+                  </p>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-2">Market Opportunity</h5>
+                  <p class="text-sm text-gray-700">
+                    No existing solution combines voice-first, multilingual, low-bandwidth delivery
+                    with comprehensive financial guidance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Application -->
+      <section id="application" class="px-4 md:px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Application</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              The GenAI financial assistant transforms abstract capabilities into concrete solutions
+              for daily financial challenges faced by underbanked populations. Through voice-first
+              interaction in native languages, the system delivers personalized guidance, protection,
+              and growth opportunities.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Real-World Use Cases</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-wallet text-warm-600 mr-3"></i>
+                  Daily Financial Management
+                </h4>
+                <p class="text-gray-700 mb-3">
+                  Users check balances, review transactions, and understand spending through natural
+                  voice conversation: &#34;How much did I spend on food this month?&#34; → immediate, understandable response.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Outcome: Financial awareness and control for previously excluded populations
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-piggy-bank text-warm-600 mr-3"></i>
+                  Savings Goal Coaching
+                </h4>
+                <p class="text-gray-700 mb-3">
+                  Translates aspirations into concrete plans with goal elicitation, progress tracking,
+                  behavioral nudging, and milestone celebration.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Outcome: Sustained savings behavior and asset accumulation
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-shield-alt text-warm-600 mr-3"></i>
+                  Fraud Incident Response
+                </h4>
+                <p class="text-gray-700 mb-3">
+                  Real-time anomaly detection with conversational alerts, step-by-step mitigation guidance,
+                  and integrated education when suspicious activity is detected.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Outcome: Loss prevention, confidence maintenance, and capability building
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-chart-line text-warm-600 mr-3"></i>
+                  Micro-Investment Onboarding
+                </h4>
+                <p class="text-gray-700 mb-3">
+                  Progressive concept explanation, risk assessment dialogue, appropriate product matching,
+                  and ongoing guidance for small-sum investment initiation.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Outcome: Wealth-building initiation and financial growth
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Target User Personas</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="bg-white border border-sage-200 rounded-xl p-6 shadow-sm">
+                <img src="https://kimi-web-img.moonshot.cn/img/placeholder-0620/%E5%9B%BE%E7%89%875.png" alt="Indian rural widow managing livestock" class="w-full h-32 object-cover rounded-lg mb-4" size="small" aspect="wide" style="photo" query="Indian rural widow with livestock" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <h4 class="font-bold text-sage-800 mb-2">Lakshmi</h4>
+                <p class="text-sm text-gray-600 mb-3">Rural widow, Odisha, India</p>
+                <p class="text-gray-700 text-sm mb-3">
+                  Limited formal education, small livestock rearing. Needs confidence and procedural
+                  support for unfamiliar financial processes.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Key features: Progressive disclosure, encouragement, familiar analogies
+                </div>
+              </div>
+
+              <div class="bg-white border border-sage-200 rounded-xl p-6 shadow-sm">
+                <img src="https://kimi-web-img.moonshot.cn/img/placeholder-0620/%E5%9B%BE%E7%89%872.png" alt="Migrant construction worker using smartphone" class="w-full h-32 object-cover rounded-lg mb-4" size="small" aspect="wide" style="photo" query="migrant construction worker smartphone" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <h4 class="font-bold text-sage-800 mb-2">Migrant Worker</h4>
+                <p class="text-sm text-gray-600 mb-3">Urban construction worker</p>
+                <p class="text-gray-700 text-sm mb-3">
+                  Remittance-dependent family, vulnerable to scams. Needs efficient, reliable
+                  cross-border financial management with fraud protection.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Key features: Remittance optimization, scam recognition, family coordination
+                </div>
+              </div>
+
+              <div class="bg-white border border-sage-200 rounded-xl p-6 shadow-sm">
+                <img src="https://kimi-web-img.moonshot.cn/img/placeholder-0620/图片8.png" alt="African farmer with smartphone checking crop information" class="w-full h-32 object-cover rounded-lg mb-4" size="medium" aspect="wide" style="photo" query="African farmer smartphone crops" referrerpolicy="no-referrer" data-modified="1"/>
+                <h4 class="font-bold text-sage-800 mb-2">Smallholder Farmer</h4>
+                <p class="text-sm text-gray-600 mb-3">Seasonal crop income</p>
+                <p class="text-gray-700 text-sm mb-3">
+                  Agricultural calendar-driven, VSLA participant. Needs liquidity management across
+                  income cycles and crop investment planning.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Key features: Seasonal cash flow planning, group savings integration, risk mitigation
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proposed Method -->
+      <section id="method" class="px-4 md:px-8 py-16 bg-sage-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Proposed Method</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              Our approach combines state-of-the-art generative AI with systematic optimization for
+              inclusion constraints. The architecture prioritizes voice-first interaction, operates
+              effectively in low-bandwidth environments, and maintains cultural sensitivity across
+              diverse linguistic and socioeconomic contexts.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">System Architecture</h3>
+
+            <div class="data-insight mb-8">
+              <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-4">Multimodal Input Processing</h4>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• Automatic Speech Recognition (ASR) with noise robustness</li>
+                    <li>• Code-mixed language handling</li>
+                    <li>• Intent classification and entity extraction</li>
+                    <li>• Whisper-style models fine-tuned for accents and financial domain <a href="#ref-260" class="citation">[260]</a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-4">Core Reasoning Engine</h4>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• Fine-tuned LLaMA 2 (7B/13B/70B parameters)</li>
+                    <li>• Financial domain adaptation</li>
+                    <li>• Retrieval-augmented generation (RAG)</li>
+                    <li>• LoRA fine-tuning with dynamic routing <a href="#ref-234" class="citation">[234]</a>
+                      <a href="#ref-252" class="citation">[252]</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Model Development Pipeline</h3>
+
+            <div class="grid md:grid-cols-4 gap-4 mb-8">
+              <div class="bg-white p-4 rounded-lg border border-sage-200">
+                <div class="text-center mb-3">
+                  <i class="fas fa-search text-warm-600 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sage-800 text-center mb-2">Foundation Selection</h4>
+                <p class="text-xs text-gray-700 text-center">
+                  LLaMA 2, SEA-LION, or continued pretraining based on target languages
+                  <a href="#ref-266" class="citation">[266]</a>
+                  <a href="#ref-267" class="citation">[267]</a>
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg border border-sage-200">
+                <div class="text-center mb-3">
+                  <i class="fas fa-cogs text-warm-600 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sage-800 text-center mb-2">Domain Fine-tuning</h4>
+                <p class="text-xs text-gray-700 text-center">
+                  LoRA/QLoRA on financial Q&amp;A with safety-critical scenarios
+                  <a href="#ref-234" class="citation">[234]</a>
+                  <a href="#ref-246" class="citation">[246]</a>
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg border border-sage-200">
+                <div class="text-center mb-3">
+                  <i class="fas fa-language text-warm-600 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sage-800 text-center mb-2">Language Adaptation</h4>
+                <p class="text-xs text-gray-700 text-center">
+                  Continued pretraining on vernacular corpora with community validation
+                  <a href="#ref-260" class="citation">[260]</a>
+                  <a href="#ref-347" class="citation">[347]</a>
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg border border-sage-200">
+                <div class="text-center mb-3">
+                  <i class="fas fa-shield-alt text-warm-600 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-sage-800 text-center mb-2">Safety Alignment</h4>
+                <p class="text-xs text-gray-700 text-center">
+                  RLHF with financial safety criteria and adversarial evaluation
+                  <a href="#ref-183" class="citation">[183]</a>
+                </p>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Technical Optimizations</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h4 class="font-bold text-sage-800 mb-3">Quantization</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  INT8/INT4 precision reduction with SmoothQuant achieves
+                  <strong>4x size reduction and 2x latency improvement</strong>
+                  with ~2% accuracy trade-off <a href="#ref-158" class="citation">[158]</a>.
+                </p>
+                <div class="text-xs text-sage-600">
+                  Impact: Deployable on mid-range smartphones
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h4 class="font-bold text-sage-800 mb-3">Pruning &amp; Distillation</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Structured sparsity and teacher-student training achieve
+                  <strong>90%+ performance at 10% size</strong>
+                  <a href="#ref-338" class="citation">[338]</a>.
+                </p>
+                <div class="text-xs text-sage-600">
+                  Impact: Efficient edge deployment with minimal quality loss
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-sm">
+                <h4 class="font-bold text-sage-800 mb-3">On-device Inference</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  TensorFlow Lite and ONNX Runtime with NNAPI delegation achieve
+                  <strong>&lt;100ms token latency</strong> on mid-range smartphones
+                  <a href="#ref-251" class="citation">[251]</a>.
+                </p>
+                <div class="text-xs text-sage-600">
+                  Impact: Responsive interaction without cloud dependency
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Datasets and Data Sources -->
+      <section id="datasets" class="px-4 md:px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Datasets and Data Sources</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              Effective deployment requires diverse, high-quality datasets spanning financial domains,
+              linguistic variations, and behavioral patterns. Our data strategy combines strategic
+              partnerships, community-driven collection, and synthetic generation with rigorous quality assurance.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Primary Data Collections</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-microphone text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Vernacular Speech Corpus</h4>
+                </div>
+                <div class="text-sm text-gray-700 space-y-2">
+                  <div><strong>Scale:</strong> 50+ hours per priority language</div>
+                  <div><strong>Method:</strong> Field recording with native speakers</div>
+                  <div><strong>Focus:</strong> Financial domain conversations</div>
+                  <div><strong>Partnership:</strong> Navana Tech model <a href="#ref-347" class="citation">[347]</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-comments text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Conversational Financial Q&amp;A</h4>
+                </div>
+                <div class="text-sm text-gray-700 space-y-2">
+                  <div><strong>Scale:</strong> 100,000+ verified dialogue turns</div>
+                  <div><strong>Method:</strong> LLM-assisted synthesis with expert verification</div>
+                  <div><strong>Focus:</strong> Multi-turn advisory scenarios</div>
+                  <div><strong>Quality:</strong> Human-in-the-loop validation <a href="#ref-329" class="citation">[329]</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-exclamation-triangle text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Fraud Pattern Database</h4>
+                </div>
+                <div class="text-sm text-gray-700 space-y-2">
+                  <div><strong>Content:</strong> Documented scam types by region</div>
+                  <div><strong>Method:</strong> Regulatory filings, consumer protection data</div>
+                  <div><strong>Focus:</strong> Emerging threat patterns</div>
+                  <div><strong>Update:</strong> Continuously updated</div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Existing Open Datasets</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div>
+                <h4 class="font-bold text-sage-800 mb-4">Linguistic Resources</h4>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li>• <strong>Common Voice:</strong> 100+ languages including Swahili, Bengali, Hindi</li>
+                  <li>• <strong>FLORES:</strong> 200+ language pairs for cross-lingual transfer</li>
+                  <li>• <strong>Masakhane:</strong> 30+ African languages <a href="#ref-352" class="citation">[352]</a>
+                  </li>
+                  <li>• <strong>IndicNLP:</strong> 10+ Indic languages for South Asian deployment</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-bold text-sage-800 mb-4">Financial Inclusion Data</h4>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li>• <strong>Global Findex:</strong> National breakdowns of financial inclusion metrics</li>
+                  <li>• <strong>FinMark Trust:</strong> Consumer financial behavior across 10+ countries</li>
+                  <li>• <strong>CGAP Dataset:</strong> Microfinance and digital financial service analytics</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Privacy and Security Framework</h3>
+
+            <div class="data-insight">
+              <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Data Minimization</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Collect only essential user data</li>
+                    <li>• Pseudonymization where possible</li>
+                    <li>• Local processing preference</li>
+                    <li>• Explicit consent for data sharing</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Security Measures</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• End-to-end encryption for data transmission</li>
+                    <li>• Secure enclave for on-device processing</li>
+                    <li>• Voice biometrics for authentication <a href="#ref-346" class="citation">[346]</a>
+                    </li>
+                    <li>• Regular security audits and penetration testing</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Compliance</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• GDPR and local data protection laws</li>
+                    <li>• Financial regulatory requirements</li>
+                    <li>• Consumer protection standards</li>
+                    <li>• Transparent data governance policies</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experiments -->
+      <section id="experiments" class="px-4 md:px-8 py-16 bg-sage-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Experiments</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              Comprehensive validation combines technical performance evaluation with user-centric
+              assessment in real-world conditions. The experimental framework ensures the solution
+              meets both capability requirements and genuine user needs before broad deployment.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Technical Validation Framework</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-microphone text-warm-600 mr-3"></i>
+                  Speech Recognition Performance
+                </h4>
+                <div class="space-y-3 text-sm text-gray-700">
+                  <div class="flex justify-between">
+                    <span>Word Error Rate (WER) - Clean</span>
+                    <span class="font-semibold text-sage-800">&lt;15%</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Word Error Rate (WER) - Noisy</span>
+                    <span class="font-semibold text-sage-800">&lt;25%</span>
+                  </div>
+                  <div class="text-xs text-gray-600">
+                    Evaluation: Common Voice + custom test sets, stratified by accent, noise, age
+                    <a href="#ref-260" class="citation">[260]</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-sm border border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-4 flex items-center">
+                  <i class="fas fa-brain text-warm-600 mr-3"></i>
+                  Natural Language Understanding
+                </h4>
+                <div class="space-y-3 text-sm text-gray-700">
+                  <div class="flex justify-between">
+                    <span>Intent Classification F1</span>
+                    <span class="font-semibold text-sage-800">&gt;90%</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Slot-filling Accuracy</span>
+                    <span class="font-semibold text-sage-800">&gt;85%</span>
+                  </div>
+                  <div class="text-xs text-gray-600">
+                    Evaluation: Labeled test sets with adversarial examples and cross-lingual transfer
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">User-Centric Evaluation</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="insight-highlight">
+                <h4 class="font-bold text-sage-800 mb-3">Task Completion Rates</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Structured scenario completion, behavioral observation, and post-task verification
+                  to ensure successful execution of financial guidance, fraud alert comprehension,
+                  and investment education goals.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Success: Demonstrated comprehension and intended behavior change
+                </div>
+              </div>
+
+              <div class="insight-highlight">
+                <h4 class="font-bold text-sage-800 mb-3">User Satisfaction</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Net Promoter Score, qualitative feedback thematic analysis, and retention metrics
+                  to assess user experience and sustained engagement.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Target: NPS &gt;30, &gt;60% monthly active retention
+                </div>
+              </div>
+
+              <div class="insight-highlight">
+                <h4 class="font-bold text-sage-800 mb-3">Trust and Safety</h4>
+                <p class="text-sm text-gray-700 mb-3">
+                  Willingness to follow advice, sensitive information disclosure, fraud incident
+                  simulation, and reported prevention to ensure appropriate trust calibration.
+                </p>
+                <div class="text-xs text-sage-600 font-medium">
+                  Critical: Zero harmful outcomes from followed advice
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Field Pilot Methodology</h3>
+
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-sage-200 mb-8">
+              <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-600 mb-2">1,000+</div>
+                  <div class="text-sm text-gray-700 mb-1">Active Users</div>
+                  <div class="text-xs text-gray-500">2-3 markets: Kenya, India, Nigeria</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-600 mb-2">6+</div>
+                  <div class="text-sm text-gray-700 mb-1">Months Duration</div>
+                  <div class="text-xs text-gray-500">Minimum pilot period</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-600 mb-2">60%</div>
+                  <div class="text-sm text-gray-700 mb-1">Retention Target</div>
+                  <div class="text-xs text-gray-500">Monthly active users</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-600 mb-2">80%</div>
+                  <div class="text-sm text-gray-700 mb-1">Completion Target</div>
+                  <div class="text-xs text-gray-500">Task success rate</div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-6 border-t border-sage-200">
+                <h4 class="font-bold text-sage-800 mb-3">Key Activities</h4>
+                <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-700">
+                  <div>• Comprehensive interaction logging with privacy preservation</div>
+                  <div>• In-depth interviews and focus groups for qualitative insights</div>
+                  <div>• Financial behavior tracking and outcome measurement</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-insight">
+              <h4 class="font-bold text-sage-800 mb-4">Comparative Evaluation Design</h4>
+              <p class="text-gray-700 mb-4">
+                Randomized controlled trials compare four conditions to establish causality and
+                cost-effectiveness:
+              </p>
+              <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div>
+                  <strong>1. AI Assistant (Full):</strong> Complete voice-first GenAI system
+                </div>
+                <div>
+                  <strong>2. Human Agent:</strong> Traditional financial advisory services
+                </div>
+                <div>
+                  <strong>3. Basic Chatbot:</strong> Rule-based interaction without AI capabilities
+                </div>
+                <div>
+                  <strong>4. Control:</strong> No intervention, baseline financial behavior
+                </div>
+              </div>
+              <p class="text-xs text-sage-600 mt-3">
+                This design enables causal attribution of impact and cost-effectiveness analysis
+                across intervention modalities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Novelty and Scope to Scale -->
+      <section id="novelty" class="px-4 md:px-8 py-16 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-4xl font-bold text-sage-900 mb-8">Novelty and Scope to Scale</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-700 leading-relaxed mb-8">
+              Our solution represents a fundamental departure from existing approaches through
+              integrated capabilities, extreme optimization for inclusion constraints, and
+              community-driven expansion. This differentiation creates sustainable competitive
+              advantages while enabling transformative scale.
+            </p>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Differentiating Innovations</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-puzzle-piece text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Integrated Platform</h4>
+                </div>
+                <p class="text-gray-700 mb-3">
+                  <strong>First unified solution</strong> addressing protection, education, and investment.
+                  Synergistic design where each component reinforces others—protection builds trust for education,
+                  education enables responsible investment, investment success reinforces engagement.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  No existing competitor achieves this scope with voice-first, low-bandwidth delivery
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-mobile-alt text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Extreme Optimization</h4>
+                </div>
+                <p class="text-gray-700 mb-3">
+                  <strong>Purpose-built for lowest-resource environments:</strong> 2G connectivity,
+                  $50 smartphones, illiteracy, intermittent power. Native optimization rather than
+                  adaptation from high-resource contexts.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Competitors optimize for developed markets and retrofit; our constraints-first approach
+                  achieves functionality they cannot match
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-eye text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Explainable Trust</h4>
+                </div>
+                <p class="text-gray-700 mb-3">
+                  <strong>Conversational transparency</strong> about AI confidence, limitations, escalation pathways.
+                  Builds appropriate user trust and capability rather than opaque black-box interactions.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Addresses critical adoption barrier of AI opacity; enables informed user autonomy
+                </div>
+              </div>
+
+              <div class="bg-sage-50 p-6 rounded-xl border border-sage-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-users text-warm-600 text-2xl mr-3"></i>
+                  <h4 class="font-bold text-sage-800">Community Expansion</h4>
+                </div>
+                <p class="text-gray-700 mb-3">
+                  <strong>Crowdsourced improvement mechanisms</strong> for underrepresented dialects.
+                  Rapid, cost-effective coverage impossible through centralized development, with network
+                  effects from user contributions.
+                </p>
+                <div class="text-sm text-sage-600 font-medium">
+                  Sustainable language coverage advantage with community ownership and engagement
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Scaling Pathway</h3>
+
+            <div class="data-insight mb-8">
+              <img src="https://kimi-web-img.moonshot.cn/img/www.sec.gov/987fa32f91c259c3be31c731b9d51fd2ba07c91a.jpg" alt="Map showing global expansion of financial technology services" class="w-full h-64 object-cover rounded-lg mb-6" size="medium" aspect="wide" style="photo" query="global fintech expansion map" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Year 1-2: Foundation</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• 10 priority languages (Hindi, Swahili, Bengali, etc.)</li>
+                    <li>• Tier 1 markets: Kenya, Nigeria, India, Bangladesh</li>
+                    <li>• Core guidance, fraud protection, basic investment education</li>
+                    <li>• Direct app, embedded banking with major MNOs</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Year 3-5: Expansion</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• 30+ languages including major dialects</li>
+                    <li>• Tier 2 markets: Indonesia, Pakistan, Egypt, Philippines</li>
+                    <li>• Integrated credit scoring, insurance marketplace</li>
+                    <li>• API platform for diverse financial service providers</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sage-800 mb-3">Year 5+: Transformation</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• 100+ languages via community expansion</li>
+                    <li>• Tier 3 frontier markets with development support</li>
+                    <li>• Full financial ecosystem: lending, investment, insurance, payments</li>
+                    <li>• Open financial infrastructure with derivative solutions</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sage-800 mb-6">Impact Multiplication</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="text-center p-6 bg-sage-50 rounded-xl border border-sage-200">
+                <div class="text-4xl font-bold text-warm-600 mb-2">10M</div>
+                <div class="font-semibold text-sage-800 mb-2">Direct Reach</div>
+                <div class="text-sm text-gray-700">
+                  Active users within 5 years through scalable AI delivery and partnership distribution
+                </div>
+                <div class="text-xs text-sage-600 mt-2">
+                  &lt;1% of addressable unbanked-but-connected population
+                </div>
+              </div>
+
+              <div class="text-center p-6 bg-sage-50 rounded-xl border border-sage-200">
+                <div class="text-4xl font-bold text-warm-600 mb-2">Open</div>
+                <div class="font-semibold text-sage-800 mb-2">Indirect Influence</div>
+                <div class="text-sm text-gray-700">
+                  Source model weights, training methodologies, deployment playbooks to enable derivative solutions
+                </div>
+                <div class="text-xs text-sage-600 mt-2">
+                  Accelerate sector learning and establish technical standards
+                </div>
+              </div>
+
+              <div class="text-center p-6 bg-sage-50 rounded-xl border border-sage-200">
+                <div class="text-4xl font-bold text-warm-600 mb-2">Sector</div>
+                <div class="font-semibold text-sage-800 mb-2">Transformation</div>
+                <div class="text-sm text-gray-700">
+                  Demonstration effect, published research, policy engagement, and capability building
+                </div>
+                <div class="text-xs text-sage-600 mt-2">
+                  Transform financial inclusion practice globally
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-highlight">
+              <h4 class="font-bold text-sage-800 mb-3">Sustainability and Ecosystem Approach</h4>
+              <p class="text-gray-700 mb-3">
+                Our commitment to open-source principles ensures that success extends beyond direct reach.
+                By releasing model weights, training methodologies, and deployment playbooks, we enable
+                an ecosystem of derivative solutions addressing adjacent segments and geographies.
+              </p>
+              <p class="text-gray-700">
+                This approach aligns with the demonstrated success of community-driven initiatives
+                like Masakhane for African languages <a href="#ref-352" class="citation">[352]</a>
+                and IndicNLP for Indian languages, creating sustainable impact through collaborative
+                development and shared knowledge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- References and Citations -->
+      <section class="px-4 md:px-8 py-16 bg-gray-100">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-serif text-3xl font-bold text-sage-900 mb-8">References</h2>
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs text-gray-600">
+            <div id="ref-2">[2] <a href="https://www.billcut.com/blogs/voice-banking-managing-money-through-speech-recognition/" class="text-blue-600 hover:underline">Voice Banking: Managing Money Through Speech Recognition</a>
+            </div>
+            <div id="ref-6">[6] <a href="https://www.biia.com/financial-inclusion-at-record-high-but-1-3-billion-still-unbanked-world-bank-global-findex-2025-report/" class="text-blue-600 hover:underline">World Bank Global Findex 2025 Report</a>
+            </div>
+            <div id="ref-10">[10] <a href="https://www.ezo.app/blog/unbanked-but-connected-the-developing-world-dilemma" class="text-blue-600 hover:underline">Unbanked but Connected: The Developing World Dilemma</a>
+            </div>
+            <div id="ref-31">[31] <a href="https://poverty-action.org/sites/default/files/publications/3countrysavings.pdf" class="text-blue-600 hover:underline">Three-Country Savings Study</a>
+            </div>
+            <div id="ref-49">[49] <a href="https://www.worldbank.org/en/news/feature/2012/04/19/three-quarters-of-the-worlds-poor-are-unbanked" class="text-blue-600 hover:underline">Three Quarters of the World&#39;s Poor are Unbanked</a>
+            </div>
+            <div id="ref-61">[61] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9297267/" class="text-blue-600 hover:underline">Financial Inclusion and Poverty Reduction Study</a>
+            </div>
+            <div id="ref-62">[62] <a href="https://ugspace.ug.edu.gh/server/api/core/bitstreams/e10a7dc1-e3cf-4ca1-9965-9f980c5d1c06/content" class="text-blue-600 hover:underline">Financial Inclusion Impact Research</a>
+            </div>
+            <div id="ref-107">[107] <a href="https://www.digipay.guru/blog/challenges-and-solutions-of-financial-inclusion-in-africa/" class="text-blue-600 hover:underline">Challenges and Solutions of Financial Inclusion in Africa</a>
+            </div>
+            <div id="ref-114">[114] <a href="https://www.ey.com/en_in/techathon-5/problem-statement-4-financial-inclusion" class="text-blue-600 hover:underline">EY Techathon Financial Inclusion Challenge</a>
+            </div>
+            <div id="ref-120">[120] <a href="https://www.vouched.id/learn/blog/the-role-of-ai-agents-in-breaking-barriers-to-banking-access" class="text-blue-600 hover:underline">AI Agents in Breaking Barriers to Banking Access</a>
+            </div>
+            <div id="ref-123">[123] <a href="https://www.oxjournal.org/digital-banking-and-the-future-of-embedded-finance/" class="text-blue-600 hover:underline">Digital Banking and Embedded Finance Future</a>
+            </div>
+            <div id="ref-129">[129] <a href="https://www.arxiv.org/abs/2512.01439" class="text-blue-600 hover:underline">Language Processing Research Paper</a>
+            </div>
+            <div id="ref-152">[152] <a href="https://ffnews.com/newsarticle/fintech/yabx-ai-voice-engine-launch/" class="text-blue-600 hover:underline">Yabx AI Voice Engine Launch</a>
+            </div>
+            <div id="ref-158">[158] <a href="https://www.hitachihyoron.com/rev/contents/202501/tech_docs/07/index.html" class="text-blue-600 hover:underline">Model Quantization Research</a>
+            </div>
+            <div id="ref-169">[169] <a href="https://www.oldmutual.com.na/about-old-mutual/news/growing-wealth-through-micro-investments/" class="text-blue-600 hover:underline">Growing Wealth Through Micro-Investments</a>
+            </div>
+            <div id="ref-183">[183] <a href="https://snorkel.ai/blog/why-genai-evaluation-requires-fine-grained-metrics-to-be-insightful/" class="text-blue-600 hover:underline">GenAI Evaluation Metrics</a>
+            </div>
+            <div id="ref-186">[186] <a href="https://fractal.ai/article/evaluating-genai-in-financial-services" class="text-blue-600 hover:underline">Evaluating GenAI in Financial Services</a>
+            </div>
+            <div id="ref-188">[188] <a href="https://www.findevgateway.org/sites/default/files/publications/files/financial_inclusion_-_reaching_the_unbanked.pdf" class="text-blue-600 hover:underline">Reaching the Unbanked Report</a>
+            </div>
+            <div id="ref-190">[190] <a href="https://www.findevgateway.org/sites/default/files/publications/files/mfg-en-case-study-banking-on-change-breaking-barriers-to-financial-inclusion-jan-2013.pdf" class="text-blue-600 hover:underline">Banking on Change Case Study</a>
+            </div>
+            <div id="ref-191">[191] <a href="https://thepaypers.com/fintech/expert-views/the-many-faces-of-financial-exclusion-in-the-developed-markets-and-who-is-at-risk" class="text-blue-600 hover:underline">Faces of Financial Exclusion</a>
+            </div>
+            <div id="ref-207">[207] <a href="https://www.icertglobal.com/blog/generative-ai-news-and-analysis-2026-trends-guide" class="text-blue-600 hover:underline">Generative AI Trends Guide 2026</a>
+            </div>
+            <div id="ref-209">[209] <a href="https://futureagi.com/blogs/generative-ai-trends-2026" class="text-blue-600 hover:underline">Generative AI Trends 2026</a>
+            </div>
+            <div id="ref-220">[220] <a href="https://www.ideas2it.com/blogs/generative-ai-in-banking" class="text-blue-600 hover:underline">Generative AI in Banking</a>
+            </div>
+            <div id="ref-234">[234] <a href="https://www.intel.com/content/www/us/en/developer/articles/training/fine-tuning-llama2-model-with-lora.html" class="text-blue-600 hover:underline">Fine-tuning LLaMA2 with LoRA</a>
+            </div>
+            <div id="ref-241">[241] <a href="https://www.linkedin.com/pulse/fine-tuning-large-language-models-llms-bfsi-use-cases-banerjee-9geyf" class="text-blue-600 hover:underline">LLMs in BFSI Use Cases</a>
+            </div>
+            <div id="ref-246">[246] <a href="https://github.com/AI4Finance-Foundation/FinGPT" class="text-blue-600 hover:underline">FinGPT Repository</a>
+            </div>
+            <div id="ref-249">[249] <a href="https://xenoss.io/blog/real-time-ai-fraud-detection-in-banking" class="text-blue-600 hover:underline">Real-time AI Fraud Detection in Banking</a>
+            </div>
+            <div id="ref-250">[250] <a href="https://finreglab.org/press-releases/re-request-for-information-on-uses-opportunities-and-risks-of-artificial-intelligence-ai-in-the-financial-services-sector/" class="text-blue-600 hover:underline">AI in Financial Services RFI</a>
+            </div>
+            <div id="ref-251">[251] <a href="https://cdrdv2-public.intel.com/791765/PUM54-Complete.pdf" class="text-blue-600 hover:underline">Intel AI Performance Guide</a>
+            </div>
+            <div id="ref-252">[252] <a href="https://www.mdpi.com/1424-8220/24/21/7009" class="text-blue-600 hover:underline">Sensors Journal Article</a>
+            </div>
+            <div id="ref-260">[260] <a href="https://aclanthology.org/2024.mrl-1.3.pdf" class="text-blue-600 hover:underline">Multilingual Representation Learning</a>
+            </div>
+            <div id="ref-262">[262] <a href="https://www.ibm.com/think/topics/llama-2" class="text-blue-600 hover:underline">IBM LLaMA 2 Overview</a>
+            </div>
+            <div id="ref-266">[266] <a href="https://www.abiresearch.com/blog/multilingual-bilingual-large-language-models-llms" class="text-blue-600 hover:underline">Multilingual LLMs Analysis</a>
+            </div>
+            <div id="ref-267">[267] <a href="https://www.shelpuk.com/post/llm-practitioner-s-guide-how-multilingual-llama-2-actually-is" class="text-blue-600 hover:underline">LLaMA 2 Multilingual Analysis</a>
+            </div>
+            <div id="ref-270">[270] <a href="https://github.com/YaseenMunowwar/Fine-Tune-LLAMA-2-With-Custom-Dataset-Using-LoRA-And-QLoRA-Techniques" class="text-blue-600 hover:underline">LLaMA 2 Fine-tuning Techniques</a>
+            </div>
+            <div id="ref-272">[272] <a href="https://aclanthology.org/2024.mrl-1.3.pdf" class="text-blue-600 hover:underline">ACL Anthology Paper</a>
+            </div>
+            <div id="ref-278">[278] <a href="https://www.ibm.com/think/topics/llama-2" class="text-blue-600 hover:underline">IBM LLaMA 2 Analysis</a>
+            </div>
+            <div id="ref-306">[306] <a href="https://www.ic3.gov/PSA/2024/PSA241203" class="text-blue-600 hover:underline">FBI PSA on AI-Enabled Fraud</a>
+            </div>
+            <div id="ref-309">[309] <a href="https://www.finra.org/investors/insights/gen-ai-fraud-new-accounts-and-takeovers" class="text-blue-600 hover:underline">FINRA GenAI Fraud Insights</a>
+            </div>
+            <div id="ref-310">[310] <a href="https://www.gnani.ai/resources/blogs/voice-ai-in-microfinance-for-underbanked-communities" class="text-blue-600 hover:underline">Voice AI in Microfinance</a>
+            </div>
+            <div id="ref-323">[323] <a href="https://www.sifars.com/en/blog/financial-inclusion-through-ai-banking-the-unbanked-at-scale/" class="text-blue-600 hover:underline">AI Banking the Unbanked at Scale</a>
+            </div>
+            <div id="ref-329">[329] <a href="https://bfaglobal.com/insights/moving-beyond-speculation-navigating-generative-ai-for-financial-inclusion/" class="text-blue-600 hover:underline">Navigating GenAI for Financial Inclusion</a>
+            </div>
+            <div id="ref-333">[333] <a href="https://www.cgap.org/blog/ais-promise-new-era-for-financial-inclusion" class="text-blue-600 hover:underline">AI&#39;s Promise for Financial Inclusion</a>
+            </div>
+            <div id="ref-338">[338] <a href="https://web-assets.bcg.com/f7/02/5b83b0c64ed08175001763448984/convergence-human-ai-for-the-next-era-of-finance.pdf" class="text-blue-600 hover:underline">BCG Human-AI Convergence Report</a>
+            </div>
+            <div id="ref-342">[342] <a href="https://www.gnani.ai/resources/blogs/voice-ai-in-microfinance-for-underbanked-communities" class="text-blue-600 hover:underline">Gnani AI Voice in Microfinance</a>
+            </div>
+            <div id="ref-343">[343] <a href="https://link.springer.com/article/10.1007/s10796-025-10597-z" class="text-blue-600 hover:underline">Springer AI in Financial Services</a>
+            </div>
+            <div id="ref-346">[346] <a href="https://www.billcut.com/blogs/multilingual-voice-banking-for-bharat-users-fintech-next-frontier/" class="text-blue-600 hover:underline">Multilingual Voice Banking for Bharat</a>
+            </div>
+            <div id="ref-347">[347] <a href="https://gatesopenresearch.org/documents/7-77/pdf" class="text-blue-600 hover:underline">Gates Open Research Document</a>
+            </div>
+            <div id="ref-352">[352] <a href="https://github.com/openMF/community-ai/issues/5" class="text-blue-600 hover:underline">OpenMF Community AI</a>
+            </div>
+            <div id="ref-353">[353] <a href="https://www.cgap.org/blog/ais-promise-new-era-for-financial-inclusion" class="text-blue-600 hover:underline">CGAP AI Promise Blog</a>
+            </div>
+            <div id="ref-354">[354] <a href="https://www.tandfonline.com/doi/full/10.1080/01972243.2024.2382802" class="text-blue-600 hover:underline">Taylor &amp; Francis Online Article</a>
+            </div>
+            <div id="ref-355">[355] <a href="https://www.allfinancejournal.com/archives/2025/vol8issue2/PartK/8-2-120-944.pdf" class="text-blue-600 hover:underline">All Finance Journal Article</a>
+            </div>
+            <div id="ref-357">[357] <a href="https://aclanthology.org/2025.chipsal-1.17.pdf" class="text-blue-600 hover:underline">ACL Anthology Paper 2025</a>
+            </div>
+            <div id="ref-358">[358] <a href="https://ijsshmr.com/v4i1/Doc/11.pdf" class="text-blue-600 hover:underline">IJSSMR Research Paper</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight active section in TOC
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                const id = section.getAttribute('id');
+                const tocLink = document.querySelector(`a[href="#${id}"]`);
+                
+                if (scrollPos >= top && scrollPos < bottom) {
+                    document.querySelectorAll('.toc-fixed a').forEach(link => {
+                        link.classList.remove('font-bold', 'text-sage-800');
+                        link.classList.add('text-sage-600');
+                    });
+                    if (tocLink) {
+                        tocLink.classList.remove('text-sage-600');
+                        tocLink.classList.add('font-bold', 'text-sage-800');
+                    }
+                }
+            });
+        });
+    </script>
+
+  
+
+</body></html>
